@@ -54,7 +54,7 @@
         <div class="submenu">
           <a href="experience.html#s-summary"><span>Career Summary</span><small>Two years, in short</small></a>
           <a href="experience.html#role-winjit"><span>Winjit Technologies</span><small>SDE &middot; Feb 2025 &mdash; Present</small></a>
-          <a href="experience.html#role-iitg"><span>IIT Guwahati</span><small>Research Intern &middot; 2023&ndash;24</small></a>
+          <a href="experience.html#role-iitg"><span>IIT Guwahati</span><small>Research Intern &middot; Dec 2023 &mdash; Mar 2024</small></a>
         </div>
       </div>
 
@@ -221,7 +221,7 @@
           <div class="grp-lg plate wide"><img src="assets/img/logos/iit-guwahati.jpg" alt="IIT Guwahati" width="400" height="77" loading="lazy"></div>
           <div class="grp-tx">
             <h2>IIT Guwahati</h2>
-            <p>Research internship in computer vision. Dec 2023 &mdash; Feb 2024.</p>
+            <p>Research internship in computer vision. Dec 2023 &mdash; Mar 2024.</p>
           </div>
           <a class="mini link" href="experience.html#role-iitg"><svg viewBox="0 0 24 24"><path d="M14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7zM19 19H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7h-2v7z"/></svg>MY ROLE</a>
         </div>
@@ -231,18 +231,26 @@
           <article class="client feat reveal">
             <div class="client-hd">
               <div class="lg">CV</div>
-              <div><h3>Underwater Object Detection</h3><div class="sector">Computer Vision &middot; Research Internship</div></div>
+              <div><h3>Underwater Object Detection</h3><div class="sector">Computer Vision &middot; Machine Learning &middot; Research Internship</div></div>
             </div>
             <div class="client-bd">
-              <p>A web application that detects objects in murky underwater footage, built during my research internship at IIT Guwahati. I annotated the training dataset with LabelImg, built and trained the YOLOv8 model in Python, then integrated it with an HTML, CSS and JavaScript front end and deployed it through Flask &mdash; so the research could be used by people who do not run notebooks.</p>
+              <p>A web application that detects objects in murky underwater footage, built during my winter research internship at IIT Guwahati under <strong>Dr. Prithwijit Guha</strong> (Associate Professor, Electronics &amp; Electrical Engineering). Underwater imagery is hard for ordinary detectors &mdash; visibility shifts, light distorts, and the objects vary wildly &mdash; so the work was as much about preparing good data as about the model itself.</p>
+              <p>I built the detection model in <strong>Python with PyTorch</strong> using YOLOv8, then integrated it with a custom <strong>annotation toolkit</strong> served through Flask, so users can upload an image, draw their own bounding boxes, and have them saved straight back out in YOLOv8 format to grow the training set. An Android front end was built alongside it.</p>
               <div class="scope">
-                <div>Dataset annotation with LabelImg, building the labelled corpus from scratch</div>
-                <div>YOLOv8 model built and trained in Python</div>
-                <div>Flask deployment with an HTML/CSS/JS front end</div>
-                <div>0.782 mAP, 0.75 F1-score, class-specific precision up to 0.903</div>
+                <div>Annotated six underwater classes with LabelImg &mdash; turtle, dolphin, dam wall, iceberg, corpses and pipe cracks</div>
+                <div>Grew the dataset to 3,562 images through rotation, shifting, mirroring and scaling augmentation</div>
+                <div>Trained YOLOv8s for 25 epochs at 800px, split 85/15 with fivefold cross-validation</div>
+                <div>Built an in-browser annotation tool that exports YOLOv8 .txt labels to enrich the dataset</div>
+                <div>Deployed through Flask with an HTML/CSS/JS front end, plus an Android application</div>
               </div>
-              <div class="chips"><span class="chip">YOLOv8</span><span class="chip">Python</span><span class="chip">Flask</span><span class="chip">LabelImg</span><span class="chip">Computer Vision</span></div>
-              <div class="card-foot"><a href="https://github.com/sunnykushwaha18" target="_blank" rel="noopener">GitHub &#8599;</a><a href="https://github.com/sunnykushwaha18" target="_blank" rel="noopener">Report &#8599;</a></div>
+              <div class="kpis">
+                <div class="kpi"><div class="n">0.782</div><div class="l">mAP@0.5</div></div>
+                <div class="kpi"><div class="n">0.903</div><div class="l">best class AP</div></div>
+                <div class="kpi"><div class="n">0.75</div><div class="l">F1 score</div></div>
+                <div class="kpi"><div class="n">3,562</div><div class="l">training images</div></div>
+              </div>
+              <div class="chips"><span class="chip">YOLOv8</span><span class="chip">PyTorch</span><span class="chip">Python</span><span class="chip">Flask</span><span class="chip">LabelImg</span><span class="chip">OpenCV</span><span class="chip">Android</span></div>
+              <div class="minis"><a class="mini view" href="assets/img/certificates/iitg-internship.jpg" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 5c-7 0-10 7-10 7s3 7 10 7 10-7 10-7-3-7-10-7zm0 11.5A4.5 4.5 0 1 1 12 7.5a4.5 4.5 0 0 1 0 9zm0-2a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/></svg>VIEW CERTIFICATE</a><a class="mini view" href="assets/pdf/Underwater-Object-Detection-Report.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>VIEW PROJECT REPORT</a><a class="mini" href="assets/pdf/Underwater-Object-Detection-Report.pdf" download><svg viewBox="0 0 24 24"><path d="M12 16l-6-6h4V4h4v6h4l-6 6zm-7 2h14v2H5v-2z"/></svg>DOWNLOAD REPORT</a></div>
             </div>
           </article>
 
