@@ -361,6 +361,81 @@ main{display:block;animation:pgIn .45s cubic-bezier(.2,.8,.3,1)}
   color:var(--brand);letter-spacing:-.02em;font-variant-numeric:tabular-nums;
 }
 
+/* ============================================================
+   EDUCATION CARDS
+   ============================================================ */
+.edu{display:flex;flex-direction:column;gap:18px}
+
+.edu-card{
+  background:var(--panel);border:1px solid var(--rule);border-radius:18px;padding:26px;
+  position:relative;overflow:hidden;
+  transition:transform .28s cubic-bezier(.2,.9,.3,1),border-color .28s,box-shadow .28s;
+}
+.edu-card::before{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:linear-gradient(180deg,var(--brand),var(--mint));
+  transform:scaleY(0);transform-origin:top;transition:transform .45s cubic-bezier(.2,.8,.3,1);
+}
+.edu-card:hover{transform:translateY(-4px);border-color:var(--brand);box-shadow:var(--lift)}
+.edu-card:hover::before{transform:scaleY(1)}
+.edu-card.quiet{background:transparent;border-style:dashed}
+@media(max-width:620px){.edu-card{padding:20px}}
+
+.edu-head{display:flex;align-items:flex-start;gap:18px;flex-wrap:wrap}
+@media(max-width:620px){.edu-head{gap:14px}}
+
+.edu-logo{
+  width:62px;height:62px;border-radius:14px;flex-shrink:0;overflow:hidden;
+  background:#fff;border:1px solid var(--rule);display:grid;place-items:center;padding:6px;
+  box-shadow:0 2px 8px rgba(18,22,31,.07);
+}
+.edu-logo img{width:100%;height:100%;object-fit:contain;display:block}
+.edu-logo.plain{
+  background:var(--panel-2);color:var(--ink-3);padding:0;
+  font-family:'JetBrains Mono',ui-monospace,monospace;font-size:13px;letter-spacing:.06em;
+}
+@media(max-width:620px){.edu-logo{width:50px;height:50px;border-radius:12px}}
+
+.edu-id{flex:1;min-width:210px}
+.edu-when{
+  display:inline-block;font-size:10.5px;letter-spacing:.12em;color:var(--brand);
+  background:var(--glow);border:1px solid color-mix(in srgb,var(--brand) 30%,transparent);
+  padding:3px 9px;border-radius:6px;margin-bottom:9px;
+}
+.edu-id h3{font-size:clamp(17px,2.2vw,20px);margin-bottom:4px;letter-spacing:-.02em}
+.edu-org{font-size:14px;color:var(--brand);font-weight:600;margin-bottom:3px}
+.edu-loc{font-size:9.5px;letter-spacing:.13em;color:var(--ink-3)}
+
+.edu-score{
+  text-align:right;flex-shrink:0;display:flex;flex-direction:column;gap:3px;align-items:flex-end;
+  padding-left:14px;border-left:1px solid var(--rule);min-width:112px;
+}
+.es-v{
+  font-family:'Mulish',ui-sans-serif,system-ui,sans-serif;font-weight:800;
+  font-size:clamp(24px,3vw,30px);line-height:1;color:var(--brand);letter-spacing:-.035em;
+  font-variant-numeric:tabular-nums;
+}
+.es-v small{font-size:.52em;font-weight:700;margin-left:1px}
+.es-k{
+  font-family:'JetBrains Mono',ui-monospace,monospace;font-size:9px;letter-spacing:.13em;
+  color:var(--ink-3);text-transform:uppercase;
+}
+@media(max-width:620px){
+  .edu-score{border-left:none;padding-left:0;text-align:left;align-items:flex-start;width:100%;
+    border-top:1px solid var(--rule);padding-top:12px;margin-top:4px}
+}
+
+.edu-list{margin:18px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:9px}
+.edu-list li{
+  font-size:14.5px;line-height:1.72;color:var(--ink-2);padding-left:22px;position:relative;
+}
+.edu-list li::before{
+  content:"";position:absolute;left:3px;top:9px;width:6px;height:6px;border-radius:50%;
+  background:var(--brand);opacity:.7;
+}
+.edu-list li strong{color:var(--ink);font-weight:600}
+.edu-card .minis{margin-top:18px}
+
 /* ---- circular portrait + signature ---- */
 .shot{
   position:relative;align-self:center;justify-self:center;
@@ -631,6 +706,10 @@ main{display:block;animation:pgIn .45s cubic-bezier(.2,.8,.3,1)}
 .mini:hover{background:var(--brand);border-color:var(--brand);color:var(--on-brand);transform:translateY(-2px)}
 .mini:hover svg{transform:translateY(2px)}
 .mini.link:hover svg{transform:translate(2px,-2px)}
+/* "view" opens the file in a new tab - distinguish it from download */
+.mini.view{background:var(--panel);border-color:color-mix(in srgb,var(--brand) 40%,transparent);color:var(--brand)}
+.mini.view:hover{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+.mini.view:hover svg{transform:scale(1.12)}
 .minis{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:16px}
 /* when minis follow chips, keep them on their own clean row */
 .chips + .minis{margin-top:14px;padding-top:14px;border-top:1px dashed var(--rule)}
