@@ -142,6 +142,148 @@
   window.addEventListener("hashchange", applyHash);
 
 
+  /* ---------- contact form -> a prefilled email ---------- */
+  (function(){
+    var form = document.getElementById("mailForm");
+    if(!form) return;
+
+    var TO    = "sunnykushwaha189@gmail.com",
+        note  = document.getElementById("formNote"),
+        DRAFT = "sk-contact-draft";
+
+    var fields = {
+      name:    document.getElementById("f-n"),
+      email:   document.getElementById("f-e"),
+      subject: document.getElementById("f-s"),
+      message: document.getElementById("f-m")
+    };
+
+    /* keep a draft so a half-typed message survives a reload */
+    try{
+      var saved = JSON.parse(localStorage.getItem(DRAFT) || "{}");
+      Object.keys(fields).forEach(function(k){
+        if(saved[k]) fields[k].value = saved[k];
+      });
+    }catch(e){}
+
+    function saveDraft(){
+      try{
+        var d = {};
+        Object.keys(fields).forEach(function(k){ d[k] = fields[k].value; });
+        localStorage.setItem(DRAFT, JSON.stringify(d));
+      }catch(e){}
+    }
+    Object.keys(fields).forEach(function(k){
+      fields[k].addEventListener("input", saveDraft);
+    });
+
+    function setErr(el, msg){
+      var box = form.querySelector('.field-err[data-for="' + el.id + '"]');
+      if(box) box.textContent = msg || "";
+      el.classList.toggle("invalid", !!msg);
+      return !msg;
+    }
+
+    function validate(){
+      var ok = true;
+      ok = setErr(fields.name,  fields.name.value.trim()  ? "" : "Tell me who you are.") && ok;
+      var mail = fields.email.value.trim();
+      ok = setErr(fields.email,
+            !mail ? "I need an address to reply to."
+                  : (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail) ? "" : "That address looks incomplete.")) && ok;
+      ok = setErr(fields.subject, fields.subject.value.trim() ? "" : "A short subject helps.") && ok;
+      ok = setErr(fields.message, fields.message.value.trim().length >= 10
+            ? "" : "A line or two more, please.") && ok;
+      if(!ok){
+        var bad = form.querySelector(".invalid");
+        if(bad) bad.focus();
+        say("Check the highlighted fields.", true);
+      }
+      return ok;
+    }
+
+    function say(msg, bad){
+      note.textContent = msg;
+      note.classList.toggle("bad", !!bad);
+      note.classList.toggle("good", !bad && !!msg);
+    }
+
+    function body(){
+      return fields.message.value.trim()
+        + "\n\n—\n"
+        + "From: " + fields.name.value.trim() + "\n"
+        + "Email: " + fields.email.value.trim() + "\n"
+        + "Sent from sunnykushwaha.dev";
+    }
+
+    function subject(){
+      return fields.subject.value.trim() + " — from " + fields.name.value.trim();
+    }
+
+    /* Gmail's web compose, which works wherever someone is signed into Gmail */
+    function gmailUrl(){
+      return "https://mail.google.com/mail/?view=cm&fs=1"
+        + "&to=" + encodeURIComponent(TO)
+        + "&su=" + encodeURIComponent(subject())
+        + "&body=" + encodeURIComponent(body());
+    }
+
+    /* mailto, which hands off to whatever mail app the device has */
+    function mailtoUrl(){
+      return "mailto:" + TO
+        + "?subject=" + encodeURIComponent(subject())
+        + "&body=" + encodeURIComponent(body());
+    }
+
+    form.addEventListener("submit", function(ev){
+      ev.preventDefault();
+      if(!validate()) return;
+      var w = window.open(gmailUrl(), "_blank", "noopener");
+      if(!w){
+        /* popup blocked - fall back to the mail app rather than failing silently */
+        location.href = mailtoUrl();
+        say("Opening your mail app instead — your browser blocked the new tab.");
+        return;
+      }
+      say("Gmail is open in a new tab with your message ready to send.");
+      try{ localStorage.removeItem(DRAFT); }catch(e){}
+    });
+
+    document.getElementById("sendMailto").addEventListener("click", function(){
+      if(!validate()) return;
+      location.href = mailtoUrl();
+      say("Handing over to your mail app…");
+    });
+
+    document.getElementById("copyMsg").addEventListener("click", function(){
+      if(!validate()) return;
+      var text = "To: " + TO + "\nSubject: " + subject() + "\n\n" + body();
+      function done(){ say("Copied — paste it wherever you like."); }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(done, fallback);
+      } else {
+        fallback();
+      }
+      function fallback(){
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.cssText = "position:fixed;opacity:0";
+        document.body.appendChild(ta);
+        ta.select();
+        try{ document.execCommand("copy"); done(); }
+        catch(e){ say("Could not copy — select the text manually.", true); }
+        document.body.removeChild(ta);
+      }
+    });
+
+    /* clear an error as soon as the field is corrected */
+    Object.keys(fields).forEach(function(k){
+      fields[k].addEventListener("input", function(){
+        if(fields[k].classList.contains("invalid")) setErr(fields[k], "");
+      });
+    });
+  })();
+
   /* ---------- gallery: filter + lightbox ---------- */
   (function(){
     var gal = document.getElementById("gal");

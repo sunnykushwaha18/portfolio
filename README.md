@@ -10,32 +10,40 @@ Static site. No build step, no dependencies, no npm. Deploys straight to GitHub 
 
 | File | Section |
 |---|---|
-| `index.html` | Home — hero, stats, featured banking work, awards, recommendations |
-| `about.html` | About — story, skills by layer, education, photo gallery |
-| `experience.html` | Experience — career summary, switchable role tabs (Winjit / IIT Guwahati) |
-| `projects.html` | Projects — tabbed by Winjit Technologies / Personal |
-| `recommendations.html` | Recommendations — featured carousel + paginated grid |
-| `certificates.html` | Awards, certifications, competitive programming |
-| `contact.html` | Contact details and message form |
+| `index.html` | Hero with animated service mesh, six stat tiles, three bank cards, awards, recommendation teaser |
+| `about.html` | Five-chapter story with sticky portrait and fact card, skills by layer, four education cards, 21-photo gallery with lightbox |
+| `experience.html` | Career summary, switchable role panels (Winjit / IIT Guwahati) with documents |
+| `projects.html` | Eleven projects tabbed by Winjit · IIT Guwahati · NIT Srinagar · Personal |
+| `recommendations.html` | Featured carousel (two professors with signed letters, two batchmates) plus a paginated grid |
+| `certificates.html` | Three awards with badge artwork, seven certifications, competitive programming |
+| `contact.html` | Contact details and a form that opens a prefilled email |
 
 ## Structure
 
 ```
 Portfolio-Revamp/
 ├── index.html … contact.html      7 pages, shared nav + footer
+├── favicon.ico                    multi-size, cropped from the avatar
 ├── .nojekyll                      tells GitHub Pages to serve files as-is
 └── assets/
     ├── css/style.css              all styles, token-driven, light + dark
     ├── js/main.js                 one script, feature-guarded per page
     ├── img/
-    │   ├── profile.jpg
-    │   ├── favicon.svg
-    │   ├── nit-srinagar-logo.png
-    │   ├── nit-srinagar-campus.webp
-    │   ├── certificates/          award + certificate scans
-    │   └── gallery/               (empty — see "Adding gallery photos")
+    │   ├── avatar.jpg             the circular mark in the nav and footer
+    │   ├── profile.jpg            front-facing portrait (About)
+    │   ├── profile-side.jpg       side portrait (home hero)
+    │   ├── favicon-16/32.png, apple-touch-icon.png
+    │   ├── badges/                Rising Star, AI Expert, NVIDIA artwork
+    │   ├── certificates/          award and certificate scans
+    │   ├── gallery/               21 optimised photos
+    │   ├── letters/               two signed recommendation letters
+    │   ├── logos/                 Winjit, IIT Guwahati, NIT Srinagar, schools
+    │   ├── people/                recommendation headshots
+    │   └── projects/              project card thumbnails
     └── pdf/
         ├── Sunny-Kushwaha-Resume.pdf
+        ├── Underwater-Object-Detection-Report.pdf
+        ├── Energy-Consumption-Forecasting-LSTM-Report.pdf
         ├── cpp-basics.pdf
         └── oops-java.pdf
 ```
@@ -48,10 +56,6 @@ Portfolio-Revamp/
 
 ```bash
 cd Portfolio-Revamp
-git init
-git add .
-git commit -m "Portfolio revamp"
-git branch -M main
 git remote add origin https://github.com/sunnykushwaha18/Portfolio-Revamp.git
 git push -u origin main
 ```
@@ -65,56 +69,53 @@ Live at `https://sunnykushwaha18.github.io/Portfolio-Revamp/`
 Copy these files over the contents of your `sunnykushwaha.github.io` repo, commit and push.
 Live at `https://sunnykushwaha18.github.io/`
 
-> All internal links are **relative**, so the site works from either a repo subpath or a domain root
-> without any changes.
+> All internal links are **relative**, so the site works from either a repo subpath or a domain
+> root without any changes.
 
 ---
 
-## Before you publish — three things to replace
+## Before you publish
 
-### 1. Recommendations are placeholders ⚠️
+### ⚠️ The batchmate recommendations need sign-off
 
-`recommendations.html` and the teaser on `index.html` contain **example quotes with bracketed
-names** — `[ Reporting Manager ]`, `[ Team Lead ]`, and so on. They show the layout; they are not
-real endorsements.
+`recommendations.html` carries six quotes. Two are safe and two are not:
 
-**Replace every one with actual words from actual people before publishing.** Collect them on
-LinkedIn, then for each card update:
+- **Dr. Gausia Qazi** and **Dr. Aijaz Ahmad Mir** are quoted from their signed letters, which are
+  linked from their cards. Nothing to do.
+- The four **batchmate** quotes (Md Saif, Balram Nishad, Prateek Kumar, Sumit Kumar) were drafted
+  from what you described about each of them. They are attributed to real people with public
+  LinkedIn profiles.
 
-- the quote text
-- the name and job title
-- the two-letter avatar initials
-- the `href` on the LinkedIn profile button
+**Send each person their card and get a yes before this goes live.** Once they agree, ask them to
+post it as a LinkedIn recommendation too, so the profile link becomes real proof the way the letters
+are. Remove any card nobody confirms.
 
-Delete any card you don't have a real quote for. Publishing invented testimonials under real-looking
-names is dishonest and easy to catch.
+### Worth doing
 
-### 2. Adding gallery photos
+- **Project repositories** — cards currently link to the GitHub profile. Point them at individual
+  repos as you publish them.
+- **Résumé dates** — Dr. Guha's certificate states the IIT Guwahati internship ran
+  20 Dec 2023 – 5 Mar 2024. The site matches the certificate; your résumé says February. Update the
+  résumé so the two agree.
+- **LSTM project metrics** — the card names MAE, RMSE and R² but quotes no values, because the
+  report is image-based and could not be read. Add the figures and the card gets considerably
+  stronger.
 
-Gallery tiles in `about.html` currently show labelled placeholder surfaces. To use real photos, drop
-files into `assets/img/gallery/` and replace the placeholder div:
+---
 
-```html
-<!-- from -->
-<div class="gi-img">SCRIBBLE<br>DAY</div>
+## The contact form
 
-<!-- to -->
-<div class="gi-img">
-  <img src="assets/img/gallery/scribble-day.jpg" alt="Scribble Day, final year" loading="lazy">
-</div>
-```
+Needs no backend. On submit it validates every field, then opens **Gmail's web compose** in a new
+tab with recipient, subject and body prefilled. Two secondary options sit below it:
 
-The hover caption, sizing and animation all keep working — only the inner content changes.
-Tiles with `class="gi tall"` span two rows and `gi wide` spans two columns; keep that mix so the
-mosaic stays interesting.
+- **use my default mail app** — hands off via `mailto:`, for anyone not on Gmail
+- **copy the message** — puts the whole thing on the clipboard
 
-### 3. Contact form
+If the browser blocks the new tab it falls back to `mailto:` rather than failing silently. A
+half-typed message is kept in `localStorage` so a reload does not lose it, and clears once the mail
+client opens.
 
-The form on `contact.html` has no backend (GitHub Pages can't run one). To make it send:
-
-1. Create a form at [formspree.io](https://formspree.io) — free tier is fine
-2. Set `<form class="form" action="https://formspree.io/f/YOUR_ID" method="POST">`
-3. Add a `name` attribute to each input (`name="name"`, `name="email"`, `name="message"`)
+To change where mail goes, edit `TO` at the top of the contact-form block in `assets/js/main.js`.
 
 ---
 
@@ -129,9 +130,7 @@ The form on `contact.html` has no backend (GitHub Pages can't run one). To make 
 | LeetCode | `leetcode.com/u/sunnykushwaha18` |
 | HackerRank | `hackerrank.com/profile/sunnykushwaha189` |
 
-Verify each of these resolves to your actual profile — change any that don't.
-Project cards currently link to the GitHub profile; point them at individual repositories as you
-publish them.
+Verify each resolves to your actual profile — change any that don't.
 
 ---
 
@@ -143,12 +142,16 @@ publish them.
   paint to avoid a flash.
 - **Hero canvas** — the animated service mesh is plain Canvas 2D, sized to its container and
   repainted on theme change. Skipped entirely under `prefers-reduced-motion`.
-- **One script** — `main.js` runs on every page and feature-detects: the carousel, role tabs,
-  project tabs, gallery filter and canvas each check their elements exist before binding.
+- **One script** — `main.js` runs on every page and feature-detects. The carousel, role tabs,
+  project tabs, gallery filter, lightbox, contact form and canvas each check their elements exist
+  before binding, so nothing errors on a page that lacks them.
 - **Submenus** — CSS `:hover` on desktop; below 1100px the parent becomes an accordion toggle.
-  Section links carry `#anchors` handled in JS so the sticky nav never covers the heading.
-- **Accessibility** — skip link, visible focus rings, `aria-label`s on icon buttons, and full
-  `prefers-reduced-motion` support.
+  Section links carry `#anchors` resolved in JS, which also opens the right tab first when a hash
+  points at content inside a closed one.
+- **Gallery** — captions sit below each frame and slide up over the lower half on hover; the
+  lightbox supports arrows, keyboard and swipe, and respects the active category filter.
+- **Accessibility** — skip link, visible focus rings, `aria-label`s on icon buttons, `aria-live`
+  on form status, keyboard-operable gallery tiles, and full `prefers-reduced-motion` support.
 
 ## Local preview
 
@@ -157,8 +160,8 @@ python -m http.server 8000
 # then open http://localhost:8000
 ```
 
-Open the files directly with `file://` and most things work, but use a server so relative paths and
-the fetchless JS behave exactly as they will in production.
+Opening files directly with `file://` mostly works, but use a server so relative paths behave
+exactly as they will in production.
 
 ---
 
