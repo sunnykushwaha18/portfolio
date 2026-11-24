@@ -535,8 +535,9 @@
     var el = document.getElementById("roleText");
     if(!el) return;
     var ROLES = [
-      "Full Stack Java Developer",
+      "Java Full Stack Developer",
       "Spring Boot & Microservices Engineer",
+      "React / React Native on the front",
       "AI & Agentic Automation Engineer",
       "Security-Aware Backend (VAPT)",
       "SDE @ Winjit Technologies, Nashik"
