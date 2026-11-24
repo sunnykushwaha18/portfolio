@@ -112,6 +112,10 @@ p{color:var(--ink-2)}
 .mk img,.grp-lg img,.co-logo img,.ep-lg img,.et-lg img{
   width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block;border-radius:inherit;
 }
+/* plated wordmarks and crests are contained, never cropped */
+.ep-lg.plate img,.grp-lg.plate img,.et-lg.logo img,.edu-logo img{
+  object-fit:contain;object-position:center;border-radius:0;
+}
 .menu{display:flex;gap:2px;margin-left:auto}
 .mi{position:relative}
 .menu button,
@@ -679,7 +683,13 @@ main{display:block;animation:pgIn .45s cubic-bezier(.2,.8,.3,1)}
 }
 .aw::before{content:"";position:absolute;inset:0;background:linear-gradient(155deg,var(--glow),transparent 62%);pointer-events:none}
 .aw > *{position:relative}
-.aw .mk{width:40px;height:40px;border-radius:11px;background:var(--brand);color:var(--on-brand);display:grid;place-items:center;font-size:18px;font-weight:700}
+.aw .mk{
+  width:52px;height:52px;border-radius:13px;background:var(--brand);color:var(--on-brand);
+  display:grid;place-items:center;font-size:18px;font-weight:700;overflow:hidden;flex-shrink:0;
+}
+/* when a real badge image is supplied it replaces the tile entirely */
+.aw .mk.badge{background:transparent;border-radius:0;width:58px;height:58px;box-shadow:none}
+.aw .mk img{width:100%;height:100%;object-fit:contain;display:block;border-radius:0}
 .aw .who{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-3)}
 .aw p{font-size:14px}
 
@@ -1447,12 +1457,12 @@ section.landed::after,.grp.landed::after{
 
 /* the big plate at the top of an experience panel */
 .ep-lg.plate{
-  width:auto;min-width:72px;max-width:118px;height:58px;padding:9px 13px;
+  overflow:hidden;width:auto;min-width:72px;max-width:118px;height:58px;padding:9px 13px;
   background:#fff;border:1px solid var(--rule);border-radius:14px;
   display:grid;place-items:center;box-shadow:0 2px 10px rgba(18,22,31,.10);
 }
 .ep-lg.plate.wide{max-width:184px;padding:8px 12px}
-.ep-lg.plate img{width:100%;height:100%;object-fit:contain;display:block}
+.ep-lg.plate img{height:100%;width:auto;max-width:100%;object-fit:contain;display:block}
 @media(max-width:620px){
   .ep-lg.plate{height:50px;max-width:104px}
   .ep-lg.plate.wide{max-width:152px}
@@ -1460,11 +1470,11 @@ section.landed::after,.grp.landed::after{
 
 /* the group header plate on the projects page */
 .grp-lg.plate{
-  width:auto;min-width:64px;max-width:112px;height:50px;padding:8px 12px;
+  overflow:hidden;width:auto;min-width:64px;max-width:112px;height:50px;padding:8px 12px;
   background:#fff;border:1px solid var(--rule);border-radius:13px;
   display:grid;place-items:center;box-shadow:0 2px 10px rgba(18,22,31,.10);
 }
-.grp-lg.plate img{width:100%;height:100%;object-fit:contain;display:block}
+.grp-lg.plate img{height:100%;width:auto;max-width:100%;object-fit:contain;display:block}
 
 /* white plates need a hairline in dark mode so they do not float */
 :root[data-theme="dark"] .et-lg.logo,
