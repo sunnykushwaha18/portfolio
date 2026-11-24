@@ -63,7 +63,8 @@
         <div class="submenu">
           <a href="projects.html"><span>All Projects</span><small>Everything, grouped</small></a>
           <a href="projects.html#s-winjit-projects"><span>Winjit Technologies</span><small>5 client products</small></a>
-          <a href="projects.html#s-personal-projects"><span>Personal Projects</span><small>4 on my own time</small></a>
+          <a href="projects.html#s-iitg-projects"><span>IIT Guwahati</span><small>Computer vision internship</small></a>
+          <a href="projects.html#s-personal-projects"><span>Personal Projects</span><small>3 on my own time</small></a>
         </div>
       </div>
 
@@ -112,13 +113,14 @@
       <div class="tabs reveal">
         <button class="on" data-filter="all">All Projects <span class="ct-n">9</span></button>
         <button data-filter="winjit">Winjit Technologies <span class="ct-n">5</span></button>
-        <button data-filter="personal">Personal Projects <span class="ct-n">4</span></button>
+        <button data-filter="iitg">IIT Guwahati <span class="ct-n">1</span></button>
+        <button data-filter="personal">Personal <span class="ct-n">3</span></button>
       </div>
 
       <!-- ---- Winjit group ---- -->
       <div class="grp" data-grp="winjit" id="s-winjit-projects">
         <div class="grp-hd reveal">
-          <div class="grp-lg">W</div>
+          <div class="grp-lg plate"><img src="assets/img/logos/winjit.svg" alt="Winjit Technologies" width="88" height="41" loading="lazy"></div>
           <div class="grp-tx">
             <h2>Winjit Technologies</h2>
             <p>Five client products — digital banking, housing finance and insurance. Feb 2025 — present.</p>
@@ -214,6 +216,39 @@
       </div>
 
       <!-- ---- Personal group ---- -->
+      <div class="grp" data-grp="iitg" id="s-iitg-projects">
+        <div class="grp-hd reveal">
+          <div class="grp-lg plate wide"><img src="assets/img/logos/iit-guwahati.jpg" alt="IIT Guwahati" width="400" height="77" loading="lazy"></div>
+          <div class="grp-tx">
+            <h2>IIT Guwahati</h2>
+            <p>Research internship in computer vision. Dec 2023 &mdash; Feb 2024.</p>
+          </div>
+          <a class="mini link" href="experience.html#role-iitg"><svg viewBox="0 0 24 24"><path d="M14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7zM19 19H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7h-2v7z"/></svg>MY ROLE</a>
+        </div>
+
+        <div class="row g2">
+
+          <article class="client feat reveal">
+            <div class="client-hd">
+              <div class="lg">CV</div>
+              <div><h3>Underwater Object Detection</h3><div class="sector">Computer Vision &middot; Research Internship</div></div>
+            </div>
+            <div class="client-bd">
+              <p>A web application that detects objects in murky underwater footage, built during my research internship at IIT Guwahati. I annotated the training dataset with LabelImg, built and trained the YOLOv8 model in Python, then integrated it with an HTML, CSS and JavaScript front end and deployed it through Flask &mdash; so the research could be used by people who do not run notebooks.</p>
+              <div class="scope">
+                <div>Dataset annotation with LabelImg, building the labelled corpus from scratch</div>
+                <div>YOLOv8 model built and trained in Python</div>
+                <div>Flask deployment with an HTML/CSS/JS front end</div>
+                <div>0.782 mAP, 0.75 F1-score, class-specific precision up to 0.903</div>
+              </div>
+              <div class="chips"><span class="chip">YOLOv8</span><span class="chip">Python</span><span class="chip">Flask</span><span class="chip">LabelImg</span><span class="chip">Computer Vision</span></div>
+              <div class="card-foot"><a href="https://github.com/sunnykushwaha18" target="_blank" rel="noopener">GitHub &#8599;</a><a href="https://github.com/sunnykushwaha18" target="_blank" rel="noopener">Report &#8599;</a></div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+
       <div class="grp" data-grp="personal" id="s-personal-projects">
         <div class="grp-hd reveal">
           <div class="grp-lg alt"><img src="assets/img/avatar.jpg" alt="" width="1080" height="1080" loading="lazy" decoding="async"></div>
@@ -237,17 +272,6 @@
             <div class="card-foot"><a href="https://github.com/sunnykushwaha18" target="_blank" rel="noopener">GitHub ↗</a><a href="https://github.com/sunnykushwaha18" target="_blank" rel="noopener">Architecture ↗</a></div>
           </article>
 
-          <article class="card reveal">
-            <div class="card-top"><h3>Underwater Object Detection</h3><div class="sigil">◉</div></div>
-            <p>YOLOv8 detection web app built during the IIT Guwahati internship. Annotated the dataset with LabelImg, trained in Python, served predictions through Flask.</p>
-            <div class="kpis">
-              <div class="kpi"><div class="n">0.782</div><div class="l">mAP</div></div>
-              <div class="kpi"><div class="n">0.903</div><div class="l">precision</div></div>
-              <div class="kpi"><div class="n">0.75</div><div class="l">F1 score</div></div>
-            </div>
-            <div class="chips"><span class="chip">YOLOv8</span><span class="chip">Python</span><span class="chip">Flask</span></div>
-            <div class="card-foot"><a href="https://github.com/sunnykushwaha18" target="_blank" rel="noopener">GitHub ↗</a><a href="https://github.com/sunnykushwaha18" target="_blank" rel="noopener">Report ↗</a></div>
-          </article>
 
           <article class="card reveal">
             <div class="card-top"><h3>Cash-Flow Manager</h3><div class="sigil">#</div></div>
