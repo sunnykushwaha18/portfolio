@@ -65,7 +65,7 @@
           <a href="projects.html#s-winjit-projects"><span>Winjit Technologies</span><small>5 client products</small></a>
           <a href="projects.html#s-iitg-projects"><span>IIT Guwahati</span><small>Computer vision internship</small></a>
           <a href="projects.html#s-nitsri-projects"><span>NIT Srinagar</span><small>Final year LSTM project</small></a>
-          <a href="projects.html#s-personal-projects"><span>Personal Projects</span><small>3 on my own time</small></a>
+          <a href="projects.html#s-personal-projects"><span>Personal Projects</span><small>4 on my own time</small></a>
         </div>
       </div>
 
@@ -112,11 +112,11 @@
     <div class="container">
 
       <div class="tabs reveal">
-        <button class="on" data-filter="all">All Projects <span class="ct-n">10</span></button>
+        <button class="on" data-filter="all">All Projects <span class="ct-n">11</span></button>
         <button data-filter="winjit">Winjit <span class="ct-n">5</span></button>
         <button data-filter="iitg">IIT Guwahati <span class="ct-n">1</span></button>
         <button data-filter="nitsri">NIT Srinagar <span class="ct-n">1</span></button>
-        <button data-filter="personal">Personal <span class="ct-n">3</span></button>
+        <button data-filter="personal">Personal <span class="ct-n">4</span></button>
       </div>
 
       <!-- ---- Winjit group ---- -->
@@ -310,15 +310,41 @@
 
         <div class="row g2">
 
+          <article class="card feat reveal">
+            <div class="card-top">
+              <h3>DailyLogs &mdash; Personal Admin Dashboard</h3>
+              <div class="sigil"><img src="assets/img/projects/dailylogs.svg" alt="DailyLogs" width="64" height="64" loading="lazy"></div>
+            </div>
+            <p>A full-stack life management platform I built to run my own week &mdash; expenses, tasks, habits, notes, calendar, books, newspapers, subscriptions and an encrypted vault, all behind one login. The expense module charts monthly trends and category breakdowns, flags where spending moved, and exports to CSV.</p>
+            <p>The back end is Express 5 and Prisma over <strong>27 data models</strong>, with JWT auth, bcrypt hashing, Zod validation on every route and Helmet hardening. Sessions are tracked per device, so you can see what is logged in and revoke any of it remotely. The front end is React 19 and TypeScript with Tailwind, Zustand for state, Recharts for the graphs and drag-and-drop task ordering.</p>
+            <div class="card-split">
+              <div class="card-meta">
+                <div class="kpis">
+                  <div class="kpi"><div class="n">15</div><div class="l">modules</div></div>
+                  <div class="kpi"><div class="n">27</div><div class="l">data models</div></div>
+                  <div class="kpi"><div class="n">JWT</div><div class="l">+ sessions</div></div>
+                </div>
+                <div class="chips"><span class="chip">React 19</span><span class="chip">TypeScript</span><span class="chip">Express 5</span><span class="chip">Prisma</span><span class="chip">Tailwind</span><span class="chip">Zustand</span><span class="chip">Recharts</span><span class="chip">Zod</span><span class="chip">JWT</span><span class="chip">Vite</span></div>
+              </div>
+              <div class="card-thumb"><span class="thumb-wait mono">drop dailylogs-dashboard.png here</span></div>
+            </div>
+            <div class="card-foot"><a href="https://github.com/sunnykushwaha18" target="_blank" rel="noopener">GitHub &#8599;</a></div>
+          </article>
+
           <article class="card reveal">
             <div class="card-top"><h3>Student Management Portal</h3><div class="sigil">⌘</div></div>
             <p>A full microservices suite: JWT authentication, student records, results, fees, email and Stripe payments — each its own service, discovered through Eureka, routed behind Spring Cloud Gateway. Feign Client handles inter-service calls; RBAC separates admin from student.</p>
-            <div class="kpis">
+            <div class="card-split">
+              <div class="card-meta">
+                <div class="kpis">
               <div class="kpi"><div class="n">6</div><div class="l">services</div></div>
               <div class="kpi"><div class="n">JWT</div><div class="l">auth</div></div>
               <div class="kpi"><div class="n">Stripe</div><div class="l">payments</div></div>
             </div>
-            <div class="chips"><span class="chip">Spring Cloud</span><span class="chip">Eureka</span><span class="chip">Feign</span><span class="chip">JSP</span></div>
+                <div class="chips"><span class="chip">Spring Cloud</span><span class="chip">Eureka</span><span class="chip">Feign</span><span class="chip">JSP</span></div>
+              </div>
+              <div class="card-thumb"><span class="thumb-wait mono">drop student-portal.png here</span></div>
+            </div>
             <div class="card-foot"><a href="https://github.com/sunnykushwaha18" target="_blank" rel="noopener">GitHub ↗</a><a href="https://github.com/sunnykushwaha18" target="_blank" rel="noopener">Architecture ↗</a></div>
           </article>
 
@@ -326,8 +352,13 @@
           <article class="card reveal">
             <div class="card-top"><h3>Cash-Flow Manager</h3><div class="sigil">#</div></div>
             <p>Java application for managing user accounts, processing transactions and securing financial data — the project that pulled me toward fintech engineering.</p>
-            <div class="kpis"><div class="kpi"><div class="n">core Java</div><div class="l">no framework</div></div></div>
-            <div class="chips"><span class="chip">Java</span><span class="chip">JDBC</span><span class="chip">MySQL</span></div>
+            <div class="card-split">
+              <div class="card-meta">
+                <div class="kpis"><div class="kpi"><div class="n">core Java</div><div class="l">no framework</div></div></div>
+                <div class="chips"><span class="chip">Java</span><span class="chip">JDBC</span><span class="chip">MySQL</span></div>
+              </div>
+              <div class="card-thumb"><span class="thumb-wait mono">drop cashflow-manager.png here</span></div>
+            </div>
             <div class="card-foot"><a href="https://github.com/sunnykushwaha18" target="_blank" rel="noopener">GitHub ↗</a></div>
           </article>
 
