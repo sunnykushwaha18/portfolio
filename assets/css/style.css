@@ -2,6 +2,7 @@
    TOKENS
    ============================================================ */
 :root{
+  color-scheme:light;
   --ground:#FBFAF7;
   --panel:#FFFFFF;
   --panel-2:#F3F0E9;
@@ -20,27 +21,9 @@
   --mesh-a:0.09;
   --lift:0 2px 4px rgba(22,22,31,.04), 0 12px 32px -14px rgba(22,22,31,.16);
 }
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --ground:#0A0B12;
-    --panel:#12131C;
-    --panel-2:#191B26;
-    --ink:#F1EFE9;
-    --ink-2:#9C9CAE;
-    --ink-3:#6A6A7D;
-    --rule:#232535;
-    --brand:#FFB23F;
-    --brand-2:#FFC56B;
-    --mint:#6FE3BC;
-    --on-brand:#1A1203;
-    --glow:rgba(255,178,63,.13);
-    --mesh-dot:#FFB23F;
-    --mesh-ln:#FFFFFF;
-    --mesh-a:0.12;
-    --lift:0 2px 4px rgba(0,0,0,.3), 0 16px 40px -18px rgba(0,0,0,.7);
-  }
-}
+
 :root[data-theme="dark"]{
+  color-scheme:dark;
   --ground:#0A0B12; --panel:#12131C; --panel-2:#191B26;
   --ink:#F1EFE9; --ink-2:#9C9CAE; --ink-3:#6A6A7D; --rule:#232535;
   --brand:#FFB23F; --brand-2:#FFC56B; --mint:#6FE3BC; --on-brand:#1A1203;
@@ -144,7 +127,7 @@ p{color:var(--ink-2)}
   opacity:0;visibility:hidden;transform:translateY(-8px) scale(.985);transform-origin:top left;
   transition:opacity .22s cubic-bezier(.2,.8,.3,1),transform .22s cubic-bezier(.2,.8,.3,1),visibility .22s;
 }
-:root[data-theme="dark"] .submenu,:root:not([data-theme="light"]) .submenu{box-shadow:0 2px 6px rgba(0,0,0,.4), 0 24px 54px -18px rgba(0,0,0,.8)}
+:root[data-theme="dark"] .submenu,:root[data-theme="dark"] .submenu{box-shadow:0 2px 6px rgba(0,0,0,.4), 0 24px 54px -18px rgba(0,0,0,.8)}
 .submenu::before{
   content:"";position:absolute;top:-6px;left:22px;width:11px;height:11px;
   background:var(--panel);border-left:1px solid var(--rule);border-top:1px solid var(--rule);
@@ -473,7 +456,7 @@ main{display:block;animation:pgIn .45s cubic-bezier(.2,.8,.3,1)}
   box-shadow:0 10px 34px -12px rgba(18,22,31,.40), 0 2px 6px rgba(18,22,31,.10);
 }
 :root[data-theme="dark"] .shot-disc,
-:root:not([data-theme="light"]) .shot-disc{
+:root[data-theme="dark"] .shot-disc{
   box-shadow:0 14px 40px -14px rgba(0,0,0,.80), 0 2px 8px rgba(0,0,0,.45);
 }
 .shot-disc img{
@@ -556,11 +539,26 @@ main{display:block;animation:pgIn .45s cubic-bezier(.2,.8,.3,1)}
 
 /* marquee */
 .marq{border-bottom:1px solid var(--rule);background:var(--panel);overflow:hidden;padding:13px 0}
-.marq-t{display:flex;width:max-content;animation:slide 40s linear infinite}
+.marq-t{display:flex;width:max-content;animation:slide 72s linear infinite}
+/* second row runs the other way, so the two read as a weave rather than a race */
+.marq-t.back{animation-name:slide-back;animation-duration:84s}
 .marq:hover .marq-t{animation-play-state:paused}
 @keyframes slide{to{transform:translateX(-50%)}}
-.marq-t i{font-style:normal;font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--ink-3);white-space:nowrap;padding:0 22px;display:flex;align-items:center;gap:22px}
+@keyframes slide-back{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+.marq-t i{font-style:normal;font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--ink-3);white-space:nowrap;padding:0 20px;display:flex;align-items:center;gap:20px}
 .marq-t i::after{content:"•";color:var(--brand);opacity:.7}
+/* the AI row is the one worth noticing */
+.marq-t.ai i{color:var(--ink-2)}
+.marq-t.ai i::after{color:var(--mint)}
+@media (max-width:640px){
+  .marq{padding:10px 0}
+  .marq-t i{font-size:11.5px;padding:0 14px;gap:14px}
+}
+@media (prefers-reduced-motion:reduce){
+  /* no crawl, but the list must still be readable, so let it scroll by hand */
+  .marq{overflow-x:auto}
+  .marq-t{animation:none}
+}
 
 /* ============================================================
    CARDS
@@ -1423,11 +1421,11 @@ section.landed::after,.grp.landed::after{
 .card:hover .card-thumb img{transform:scale(1.05)}
 
 :root[data-theme="dark"] .card-thumb,
-:root:not([data-theme="light"]) .card-thumb{
+:root[data-theme="dark"] .card-thumb{
   box-shadow:0 2px 12px rgba(0,0,0,.45);
 }
 :root[data-theme="dark"] .card:hover .card-thumb,
-:root:not([data-theme="light"]) .card:hover .card-thumb{
+:root[data-theme="dark"] .card:hover .card-thumb{
   box-shadow:0 12px 30px -12px rgba(0,0,0,.75);
 }
 
@@ -1503,9 +1501,9 @@ section.landed::after,.grp.landed::after{
 :root[data-theme="dark"] .et-lg.logo,
 :root[data-theme="dark"] .ep-lg.plate,
 :root[data-theme="dark"] .grp-lg.plate,
-:root:not([data-theme="light"]) .et-lg.logo,
-:root:not([data-theme="light"]) .ep-lg.plate,
-:root:not([data-theme="light"]) .grp-lg.plate{
+:root[data-theme="dark"] .et-lg.logo,
+:root[data-theme="dark"] .ep-lg.plate,
+:root[data-theme="dark"] .grp-lg.plate{
   border-color:rgba(255,255,255,.14);box-shadow:0 2px 12px rgba(0,0,0,.45);
 }
 

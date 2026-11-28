@@ -11,8 +11,8 @@
 
   /* ---------- theme ---------- */
   function theme(){
-    return root.getAttribute("data-theme") ||
-      (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    /* light is the default; dark is only ever an explicit choice */
+    return root.getAttribute("data-theme") || "light";
   }
   var themeBtn = document.getElementById("themeBtn");
   if(themeBtn) themeBtn.addEventListener("click", function(){

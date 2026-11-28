@@ -13,7 +13,7 @@ Static site. No build step, no dependencies, no npm. Deploys straight to GitHub 
 | `index.html` | Hero with animated service mesh, six stat tiles, three bank cards, awards, recommendation teaser |
 | `about.html` | Five-chapter story with sticky portrait and fact card, skills by layer, four education cards, 21-photo gallery with lightbox |
 | `experience.html` | Career summary, switchable role panels (Winjit / IIT Guwahati) with documents |
-| `projects.html` | Eleven projects tabbed by Winjit · IIT Guwahati · NIT Srinagar · Personal |
+| `projects.html` | Twelve projects tabbed by Winjit · IIT Guwahati · NIT Srinagar · Personal |
 | `recommendations.html` | Featured carousel (two professors with signed letters, two batchmates) plus a paginated grid |
 | `certificates.html` | Three awards with badge artwork, seven certifications, competitive programming |
 | `contact.html` | Contact details and a form that opens a prefilled email |
@@ -90,6 +90,27 @@ Live at `https://sunnykushwaha18.github.io/`
 post it as a LinkedIn recommendation too, so the profile link becomes real proof the way the letters
 are. Remove any card nobody confirms.
 
+### ⚠️ The client project copy came from confidential documents
+
+The Diamond Trust Bank, First Capital Bank and Aadhar Housing Finance cards on `projects.html` were
+written from the Winjit technical documentation for each platform. **Those PDFs are marked
+“Confidential document — All rights reserved @Winjit”.**
+
+The copy was deliberately kept at capability level — what the platforms do, the stack they run on,
+and rough scale. It names no internal schemas, endpoint paths, hostnames, credentials or
+configuration. That is the same altitude as a CV or an interview answer.
+
+Even so, **you are the one who knows what your employer and its clients consider publishable.**
+Read the three cards before this goes live and cut anything you would not say out loud in a public
+talk. Specific things to decide on:
+
+- the API and entity counts for DTB (~240 endpoints, 80+ entities)
+- naming the three DTB markets (Kenya, Uganda, Tanzania)
+- the FCB security details (AES-GCM payload encryption, Redis-backed session tokens)
+- the AHFL module count and the named integrations
+
+If in doubt, ask your reporting manager. It is a short conversation and it removes the risk entirely.
+
 ### Worth doing
 
 - **Project repositories** — cards currently link to the GitHub profile. Point them at individual
@@ -142,10 +163,11 @@ Verify each resolves to your actual profile — change any that don't.
 
 ## How it works
 
-- **Theming** — every colour is a CSS custom property. Light is defined on `:root`, dark is
-  redefined under both `prefers-color-scheme` and `[data-theme="dark"]`, so the OS setting and the
-  ◐ toggle both work. The choice persists in `localStorage` and is applied in `<head>` before first
-  paint to avoid a flash.
+- **Theming** — every colour is a CSS custom property. **Light is the default and is what every
+  first-time visitor sees**, whatever their OS is set to; dark is only ever an explicit choice made
+  with the ◐ toggle. That choice persists in `localStorage` and is applied in `<head>` before first
+  paint, so there is no flash. `color-scheme` is set per theme too, so form fields and scrollbars
+  match rather than following the OS on their own.
 - **Hero canvas** — the animated service mesh is plain Canvas 2D, sized to its container and
   repainted on theme change. Skipped entirely under `prefers-reduced-motion`.
 - **One script** — `main.js` runs on every page and feature-detects. The carousel, role tabs,

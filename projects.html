@@ -65,7 +65,7 @@
           <a href="projects.html#s-winjit-projects"><span>Winjit Technologies</span><small>5 client products</small></a>
           <a href="projects.html#s-iitg-projects"><span>IIT Guwahati</span><small>Computer vision internship</small></a>
           <a href="projects.html#s-nitsri-projects"><span>NIT Srinagar</span><small>Final year LSTM project</small></a>
-          <a href="projects.html#s-personal-projects"><span>Personal Projects</span><small>4 on my own time</small></a>
+          <a href="projects.html#s-personal-projects"><span>Personal Projects</span><small>5 on my own time</small></a>
         </div>
       </div>
 
@@ -104,7 +104,7 @@
     <div class="container">
       <span class="eyebrow">Projects</span>
       <h1>Things I've built</h1>
-      <p class="sub">Nine projects across two chapters — five digital banking and finance products delivered for clients at Winjit Technologies, and four I built on my own time to learn the parts nobody assigns you. Each one lists what it does, the architecture behind it, and the numbers that say it works.</p>
+      <p class="sub">Twelve projects across two chapters — five digital banking and finance products delivered for clients at Winjit Technologies, and the rest built on my own time to learn the parts nobody assigns you. Each one lists what it does, the architecture behind it, and the numbers that say it works.</p>
     </div>
   </header>
 
@@ -112,11 +112,11 @@
     <div class="container">
 
       <div class="tabs reveal">
-        <button class="on" data-filter="all">All Projects <span class="ct-n">11</span></button>
+        <button class="on" data-filter="all">All Projects <span class="ct-n">12</span></button>
         <button data-filter="winjit">Winjit <span class="ct-n">5</span></button>
         <button data-filter="iitg">IIT Guwahati <span class="ct-n">1</span></button>
         <button data-filter="nitsri">NIT Srinagar <span class="ct-n">1</span></button>
-        <button data-filter="personal">Personal <span class="ct-n">4</span></button>
+        <button data-filter="personal">Personal <span class="ct-n">5</span></button>
       </div>
 
       <!-- ---- Winjit group ---- -->
@@ -132,56 +132,67 @@
 
         <div class="row g2">
 
-          <article class="client reveal">
+          <article class="client feat reveal">
             <div class="client-hd">
               <div class="lg">DTB</div>
-              <div><h3>Diamond Trust Bank</h3><div class="sector">Mobile &amp; Internet Banking</div></div>
+              <div><h3>Diamond Trust Bank</h3><div class="sector">Digital Banking &middot; Kenya, Uganda, Tanzania</div></div>
             </div>
             <div class="client-bd">
-              <p>Full digital banking suite — the customer mobile application, the internet banking channel for web customers, and the admin portal operations teams use to manage both. I worked across the stack here: Spring Boot services and APIs underneath, and the mobile and web screens on top in React Native and React.</p>
+              <p>A multi-tenant digital banking platform serving three East African markets from one codebase. Each country keeps its own isolated database &mdash; its own customers, loan products, branches and logs &mdash; and a tenant filter routes every request to the right one before it reaches a single line of business logic. Nothing crosses between markets by accident, because structurally it cannot.</p>
+              <p>The platform is built as Java microservices on Spring Boot and Hibernate, split into a customer-facing account service and a central admin service. Between them they expose around <strong>240 REST endpoints</strong> over <strong>80+ domain entities</strong>. I worked across the whole of it: the Spring Boot services and APIs underneath, the React Native mobile app and React internet banking channel on top, and the admin portal the operations teams run all three countries from.</p>
               <div class="scope">
-                <div>Mobile banking application in React Native — accounts, transfers, statements</div>
-                <div>Internet banking channel for web customers, built in React</div>
-                <div>Spring Boot services and REST APIs behind both channels</div>
-                <div>Admin portal for operations and customer management</div>
+                <div>Loan origination across multiple products &mdash; eligibility checks, simulation, submission and repayment scheduling, with charges priced in real time against the core banking system</div>
+                <div>Customer lifecycle from registration to deregistration, with multi-device support, account linking and security-question setup</div>
+                <div>Real-time account, balance and deposit queries against the bank&rsquo;s core banking system</div>
+                <div>Cross-border wallet and bank transfers, with status tracking, cancellation and reversal workflows</div>
+                <div>Admin portal with maker&ndash;checker approval on every change, LDAP/Active Directory sign-in, and per-country menu and permission mapping</div>
+                <div>Full audit trail &mdash; request and response capture, journey tracking, sensitive-field masking for compliance</div>
+                <div>Redis caching with country-level eviction; Docker containers shipped through Azure Pipelines</div>
               </div>
-              <div class="chips"><span class="chip">Java</span><span class="chip">Spring Boot</span><span class="chip">React Native</span><span class="chip">React</span><span class="chip">REST APIs</span><span class="chip">Spring Security</span><span class="chip">MySQL</span></div>
+              <div class="chips"><span class="chip">Java</span><span class="chip">Spring Boot</span><span class="chip">Hibernate</span><span class="chip">Microservices</span><span class="chip">React Native</span><span class="chip">React</span><span class="chip">Multi-tenant</span><span class="chip">Redis</span><span class="chip">LDAP / AD</span><span class="chip">Docker</span><span class="chip">Azure Pipelines</span></div>
             </div>
           </article>
 
-          <article class="client reveal">
+          <article class="client feat reveal">
             <div class="client-hd">
               <div class="lg">FCB</div>
-              <div><h3>First Capital Bank</h3><div class="sector">Mobile Banking</div></div>
+              <div><h3>First Capital Bank</h3><div class="sector">Digital Banking &middot; Web &amp; USSD</div></div>
             </div>
             <div class="client-bd">
-              <p>Mobile banking application for First Capital Bank, delivered alongside its own admin portal for back-office control and configuration — React Native on the device, Spring Boot behind it.</p>
+              <p>A modular banking platform covering customer onboarding, day-to-day banking and the back-office work that keeps both running. What makes it unusual is the reach: the same services sit behind the web channel and behind <strong>USSD</strong>, so a customer on a feature phone with no data connection reaches the same accounts, balances and transfers as one on a smartphone. In the markets this bank serves, that is not a nice-to-have.</p>
+              <p>I worked on the Java and Node services underneath and on the React TypeScript admin portal above them. Security is handled end to end rather than bolted on: session tokens are generated, encrypted and validated out of Redis, request and response payloads are AES-GCM encrypted with checksum validation, and every route is gated by role-based permission checks.</p>
               <div class="scope">
-                <div>Customer-facing mobile banking application in React Native</div>
-                <div>Spring Boot services and secure REST APIs</div>
-                <div>Admin portal — user management and configuration</div>
-                <div>Secure transaction and authentication flows</div>
+                <div>Customer onboarding, profile management and biometric registration across web, mobile and USSD channels</div>
+                <div>Account, balance, transaction, fund transfer and notification APIs</div>
+                <div>Service-request handling for loans, offers, complaints and fixed deposits, with status tracking and duplicate detection</div>
+                <div>Maker&ndash;checker approval workflows across ATMs, branches, banks, billers, offers, limits and app configuration</div>
+                <div>Analytics dashboard &mdash; biometric adoption, channel distribution, customer and login status, migration progress</div>
+                <div>Kafka-based event messaging for login and audit-driven workflows</div>
+                <div>PostgreSQL with JSONB for flexible payloads; Docker and Azure Pipelines for delivery</div>
               </div>
-              <div class="chips"><span class="chip">Java</span><span class="chip">Spring Boot</span><span class="chip">React Native</span><span class="chip">REST APIs</span><span class="chip">JWT</span></div>
+              <div class="chips"><span class="chip">Java</span><span class="chip">Spring Boot</span><span class="chip">Node.js</span><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">PostgreSQL</span><span class="chip">Redis</span><span class="chip">Apache Kafka</span><span class="chip">AES-GCM</span><span class="chip">RBAC</span><span class="chip">USSD</span></div>
             </div>
           </article>
 
-          <article class="client reveal">
+          <article class="client feat reveal">
             <div class="client-hd">
               <div class="lg">AHFL</div>
-              <div><h3>Aadhar Housing Finance Limited</h3><div class="sector">Housing Finance Platform</div></div>
+              <div><h3>Aadhar Housing Finance Limited</h3><div class="sector">Housing Finance &middot; Digital Platform</div></div>
             </div>
             <div class="client-bd">
               <span class="ownership">PRIMARY DEVELOPER</span>
-              <p>Housing finance platform where I owned the majority of the development end to end — from API design through to delivery — alongside the Drupal CMS portal that lets the business publish and manage its own content without waiting on a release.</p>
+              <p>The public digital platform for one of India&rsquo;s larger affordable-housing lenders &mdash; a headless Drupal&nbsp;10 CMS behind a React&nbsp;18 single-page front end. I owned the majority of the development end to end, from API design through to delivery.</p>
+              <p>The point of the architecture is that the business stops queueing behind engineering. Every page is editable section by section, in <strong>English, Hindi and Kannada</strong>, through nine purpose-built CMS modules &mdash; and every change moves through a draft, review and approval cycle before it reaches the public site, which is what a regulated lender needs. Marketing ships a campaign page, compliance signs it off, and nobody waits for a release.</p>
               <div class="scope">
-                <div>Majority of backend development delivered personally</div>
-                <div>API design, implementation and integration</div>
-                <div>Drupal CMS portal for business-managed content</div>
-                <div>AI-assisted Figma-to-UI workflow, which produced 1,000+ screens in three weeks</div>
-                <div>End-to-end feature ownership</div>
+                <div>Nine custom Drupal modules covering the homepage, loan products, customer relations, investor relations, careers, culture and site search</div>
+                <div>Editorial workflow &mdash; draft, submit for review, approve or reject, publish &mdash; with full content versioning</div>
+                <div>Customer portal: ACH mandate registration, payments, insurance and service requests</div>
+                <div>Investor relations &mdash; financial reports, regulatory disclosures and SEBI filings</div>
+                <div>OAuth&nbsp;2.0 bridge to the lender&rsquo;s core banking system, plus SMS and payment gateway integration</div>
+                <div>Full-text search across all content in all three languages</div>
+                <div>AI-assisted Figma-to-UI workflow, which produced 1,000+ screens in three weeks at roughly 95% accuracy</div>
               </div>
-              <div class="chips"><span class="chip">Java</span><span class="chip">Spring Boot</span><span class="chip">Microservices</span><span class="chip">Drupal CMS</span><span class="chip">MySQL</span><span class="chip">Agentic AI</span></div>
+              <div class="chips"><span class="chip">Java</span><span class="chip">Spring Boot</span><span class="chip">Drupal 10</span><span class="chip">PHP 8.2</span><span class="chip">React 18</span><span class="chip">Vite</span><span class="chip">PostgreSQL 15</span><span class="chip">Redis</span><span class="chip">OAuth 2.0</span><span class="chip">Docker</span><span class="chip">Agentic AI</span></div>
             </div>
           </article>
 
@@ -308,11 +319,33 @@
           <div class="grp-lg alt"><img src="assets/img/avatar.jpg" alt="" width="1080" height="1080" loading="lazy" decoding="async"></div>
           <div class="grp-tx">
             <h2>Personal Projects</h2>
-            <p>Built on my own time — microservices, computer vision and core Java.</p>
+            <p>Built on my own time — agentic AI, microservices and core Java.</p>
           </div>
         </div>
 
         <div class="row g2">
+
+          <article class="card feat reveal">
+            <div class="card-top">
+              <h3>SafeRoute &mdash; AI Safety-First Navigation</h3>
+              <div class="sigil">◈</div>
+            </div>
+            <p>Most navigation apps answer one question: which way is quickest. SafeRoute asks whether the quick way is one you would actually want to walk down after dark. It pulls the alternative routes between two points, then scores each one out of 100 on how safe it looks &mdash; and shows you the safest and the fastest side by side so the trade-off is yours to make, not the map's.</p>
+            <p>The scoring runs on <strong>five specialist AI agents</strong> working in parallel on Gemini 2.0 Flash: one on crime and accident history, one on lighting and night isolation, one on crowd density and traffic, and one on women's safety, CCTV coverage and police proximity. A sixth agent takes their four verdicts and reconciles them into a single score, a risk level and plain-English tags like <em>Well Lit</em> or <em>Police Nearby</em>. Turn on night mode and the aggregator reweights everything &mdash; lighting, patrols and foot traffic start to matter far more than they do at noon.</p>
+            <p>On the map, the safest route draws green and the fastest blue, risky stretches get pinned with the reason they were flagged, and nearby hospitals, police stations, metro entrances and 24&times;7 stores are marked as places to head for. It degrades honestly too: with no API key configured it falls back to deterministic scoring rather than failing, so the app is always demonstrable.</p>
+            <div class="card-split">
+              <div class="card-meta">
+                <div class="kpis">
+                  <div class="kpi"><div class="n">6</div><div class="l">AI agents</div></div>
+                  <div class="kpi"><div class="n">11</div><div class="l">safety signals</div></div>
+                  <div class="kpi"><div class="n">0&ndash;100</div><div class="l">route score</div></div>
+                </div>
+                <div class="chips"><span class="chip">Next.js 16</span><span class="chip">React 19</span><span class="chip">TypeScript</span><span class="chip">Gemini 2.0 Flash</span><span class="chip">Multi-Agent AI</span><span class="chip">Leaflet</span><span class="chip">Google Maps</span><span class="chip">Tailwind 4</span></div>
+              </div>
+              <div class="card-thumb"><img src="assets/img/projects/saferoute-dashboard.jpg" alt="SafeRoute route comparison dashboard" width="1280" height="550" loading="lazy" decoding="async"></div>
+            </div>
+            <div class="card-foot"><a href="https://github.com/sunnykushwaha18" target="_blank" rel="noopener">GitHub &#8599;</a></div>
+          </article>
 
           <article class="card feat reveal">
             <div class="card-top">
