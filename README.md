@@ -115,7 +115,13 @@ If the browser blocks the new tab it falls back to `mailto:` rather than failing
 half-typed message is kept in `localStorage` so a reload does not lose it, and clears once the mail
 client opens.
 
-To change where mail goes, edit `TO` at the top of the contact-form block in `assets/js/main.js`.
+Each message carries a signature block with the sender's name and reply address, then your
+name, title and the site URL. That URL is read from the page at runtime, so it stays correct
+on localhost, on github.io, and on a custom domain later without any code change. Subjects are
+prefixed `[Portfolio]` so they are easy to filter.
+
+To change where mail goes, edit `TO` at the top of the contact-form block in `assets/js/main.js`;
+the signature wording is in `body()` just below it.
 
 ---
 

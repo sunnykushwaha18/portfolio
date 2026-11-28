@@ -208,16 +208,27 @@
       note.classList.toggle("good", !bad && !!msg);
     }
 
+    /* where this page actually lives, so the signature is never a guess */
+    function siteUrl(){
+      return location.origin + location.pathname.replace(/\/[^/]*$/, "/");
+    }
+
     function body(){
+      var rule = new Array(45).join("\u2500");
       return fields.message.value.trim()
-        + "\n\n—\n"
-        + "From: " + fields.name.value.trim() + "\n"
-        + "Email: " + fields.email.value.trim() + "\n"
-        + "Sent from sunnykushwaha.dev";
+        + "\n\n" + rule + "\n"
+        + "Sent by   " + fields.name.value.trim() + "\n"
+        + "Reply to  " + fields.email.value.trim() + "\n\n"
+        + "Sunny Kushwaha \u2014 Personal Portfolio\n"
+        + "Full Stack Java & AI Engineer \u00b7 Nashik, India\n"
+        + siteUrl() + "\n"
+        + rule;
     }
 
     function subject(){
-      return fields.subject.value.trim() + " — from " + fields.name.value.trim();
+      /* the prefix makes these easy to filter or label in a mailbox */
+      return "[Portfolio] " + fields.subject.value.trim()
+        + " \u2014 " + fields.name.value.trim();
     }
 
     /* Gmail's web compose, which works wherever someone is signed into Gmail */
