@@ -1208,6 +1208,9 @@ body.lb-open{overflow:hidden}
 .prof.faculty{border-color:color-mix(in srgb,var(--mint) 45%,transparent);color:var(--mint)}
 .prof.faculty:hover{background:var(--mint);border-color:var(--mint);color:var(--ground)}
 .who-row .prof + .prof{margin-left:7px}
+/* .prof pushes itself right with margin-left:auto, so a second button would
+   spread to the far edge. Let only the first one push. */
+.rec-who .prof + .prof{margin-left:0}
 
 /* grid pagination */
 .recnav{
